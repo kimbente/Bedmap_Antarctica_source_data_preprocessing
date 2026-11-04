@@ -84,7 +84,10 @@ paths_to_data_folders_all_versions = [path_to_bedmap1_data_folder, path_to_bedma
 list_of_all_versions = [list_of_bedmap1_csv_files, list_of_bedmap2_csv_files, list_of_bedmap3_csv_files]
 
 # Initialise to save meta data
-metadata_columns = ["source", "BM_version", "platform", "firn", "doi", ]
+metadata_columns = ["source", "BM_version", 
+                    "project", "time_coverage_start_year", "time_coverage_end_year", 
+                    "institution", "source_doi", "reference_doi", "metadata_doi", 
+                    "platform", "instrument", "processing", "wave_speed_ice_meter_per_microsecond", "firn", "center_frequency",]
 metadata_df = pd.DataFrame(columns = metadata_columns)
 
 # loop over bedmap versions
@@ -100,12 +103,30 @@ for v, (csv_list, folder_path) in enumerate(zip(list_of_all_versions, paths_to_d
         file_path = os.path.join(folder_path, i)
 
         # Load metadata only
-        i_metadata = pd.read_csv(file_path, nrows = 18, low_memory = False, sep = "#")
-        i_platform = i_metadata.iloc[7, 1][10:]
-        i_firn = i_metadata.iloc[11, 1][17:]
-        i_doi = i_metadata.iloc[10, 1]
+        # NOTE: header None is needed to extract the project name on row 0
+        i_metadata = pd.read_csv(file_path, nrows = 18, low_memory = False, sep = "#", header = None)
+        # extract relevant text from metadata rows
+        i_project = i_metadata.iloc[0, 1][9:]
+        i_time_coverage_start_year = i_metadata.iloc[1, 1][21:]
+        i_time_coverage_end_year = i_metadata.iloc[2, 1][19:]
+        # info
+        i_institution = i_metadata.iloc[3, 1][14:]
+        i_source_doi = i_metadata.iloc[6, 1][8:]
+        i_reference_doi = i_metadata.iloc[7, 1][12:]
+        i_metadata_doi = i_metadata.iloc[15, 1][15:]
+        # technical
+        i_platform = i_metadata.iloc[8, 1][10:]
+        i_instrument = i_metadata.iloc[9, 1][12:]
+        i_processing = i_metadata.iloc[10, 1][13:]
+        i_wave_speed_ice_meter_per_microsecond = i_metadata.iloc[11, 1][35:]
+        i_firn = i_metadata.iloc[12, 1][17:]
+        i_center_frequency = i_metadata.iloc[13, 1][19:]
+
         # Add to next line of metadata DataFrame
-        metadata_df.loc[len(metadata_df)] = [i, i[-7:-4], i_platform, i_firn, i_doi]
+        metadata_df.loc[len(metadata_df)] = [i, i[-7:-4], 
+                                                i_project, i_time_coverage_start_year, i_time_coverage_end_year,
+                                                i_institution, i_source_doi, i_reference_doi, i_metadata_doi,
+                                                i_platform, i_instrument, i_processing, i_wave_speed_ice_meter_per_microsecond, i_firn, i_center_frequency]
 
         # Load CSV, skipping metadata header lines
         pd_data = pd.read_csv(file_path, skiprows = 18, low_memory = False)
