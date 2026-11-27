@@ -76,3 +76,8 @@ This processing pipeline was last updated on *14 October 2026*.
 # Overview of e.g. Bedmap3 standardised csv file collection
 
 ![screenshots/bedmap123_all_data_annotated.png](screenshots/bedmap3_csvs_annotated.png)
+
+# ToD0
+- update environment with shapefiles
+- update README test
+- create new version on zenodo
