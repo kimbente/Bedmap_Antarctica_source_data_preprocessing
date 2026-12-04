@@ -108,7 +108,7 @@ This processing pipeline was last updated on *4 December 2026*.
 
 Location of input data files for both pipelines on Bedmap website
 
-![screenshots/bedmap_website_annotated.png](screenshots/bedmap_website_annotated.png)
+![screenshots/bedmap_website_annotated_screenshot.png](screenshots/bedmap_website_annotated_screenshot.png)
 
 # ToDo
 - create new version on zenodo
