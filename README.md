@@ -55,7 +55,7 @@ This repository contains two independent Python pipelines for downloading, combi
 # PIPELINE B - Download and process statistically summarised data points
 
 ### Inputs
-
+- 156 shapefiles (sets of .cpg, .dbf, .gpkg, .prj, .shp, and .shx file), one per survey data set, for Bedmap1, Bedmap2 and Bedmap3.
 
 ### Outputs
 - `bedmap123_statsum.csv` a single .csv file that combines all shapefiles into one.
@@ -79,13 +79,11 @@ This repository contains two independent Python pipelines for downloading, combi
 - In `step2_process_statistically_summarised_data_bedmap123.py`, make sure you set `path_to_bedmap_data_folder` to the same path you used for the download script in step 1.
 - Run the script with `python step2_process_statistically_summarised_data_bedmap123.py` from the terminal.
 - The script combines all shapefiles into a standardised pd.Dataframe (pandas).
-- Number of csv files to combine: 151 
-    - Number of bedmap1 csv files: 1
-    - Number of bedmap2 csv files: 66
-    - Number of bedmap3 csv files: 84
+- Number of csv files to combine: 156 
+    - Number of bedmap1 shapefile sets: 1
+    - Number of bedmap2 shapefile sets: 67
+    - Number of bedmap3 shapefile sets: 88
 - Next - if toggled on - the data is subsetted for a region. As an example we create a subset for the Byrd catchment regions. The subset of data for this 300 x 300 km region is more managable in size and only contains 750k data points, reducing the file size to 0.085 GB. Antarctic Polar Stereographic boundry coordinates (see [EPSG:3031](https://epsg.io/3031)) are used to subset the data. For a user-friendly, non-programmatic conversion between regular geographic coordinates and Polar Stereographic coordinates we recommend [this conversion webtool by the Polar Geospatial Center (University of Minnesota)](https://www.pgc.umn.edu/apps/convert/).
-
-
 
 ## Links to research projects that use these pipelines
 
@@ -110,8 +108,7 @@ This processing pipeline was last updated on *4 December 2026*.
 
 Location of input data files for both pipelines on Bedmap website
 
-![screenshots/bedmap_website_annotated_screenshot.png](screenshots/bedmap_website_annotated_screenshotd.png)
+![screenshots/bedmap_website_annotated.png](screenshots/bedmap_website_annotated.png)
 
 # ToDo
-- update environment
 - create new version on zenodo
