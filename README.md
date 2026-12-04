@@ -83,7 +83,7 @@ This repository contains two independent Python pipelines for downloading, combi
     - Number of bedmap1 shapefile sets: 1
     - Number of bedmap2 shapefile sets: 67
     - Number of bedmap3 shapefile sets: 88
-- Next - if toggled on - the data is subsetted for a region. As an example we create a subset for the Byrd catchment regions. The subset of data for this 300 x 300 km region is more managable in size and only contains 750k data points, reducing the file size to 0.085 GB. Antarctic Polar Stereographic boundry coordinates (see [EPSG:3031](https://epsg.io/3031)) are used to subset the data. For a user-friendly, non-programmatic conversion between regular geographic coordinates and Polar Stereographic coordinates we recommend [this conversion webtool by the Polar Geospatial Center (University of Minnesota)](https://www.pgc.umn.edu/apps/convert/).
+- Next - if toggled on - the data is subsetted for a region. As an example we create a subset for the Gamburtsev region. Antarctic Polar Stereographic boundry coordinates (see [EPSG:3031](https://epsg.io/3031)) are used to subset the data. For a user-friendly, non-programmatic conversion between regular geographic coordinates and Polar Stereographic coordinates we recommend [this conversion webtool by the Polar Geospatial Center (University of Minnesota)](https://www.pgc.umn.edu/apps/convert/).
 
 ## Links to research projects that use these pipelines
 
